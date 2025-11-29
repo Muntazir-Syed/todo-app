@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <h1 class="title">✨ Glass To-Do List</h1>
+
+        <!-- Live Time -->
+        <div id="live-time" class="live-time"></div>
+
+        <!-- Controls: Theme + Search -->
+        <div class="controls">
+            <input type="text" id="search-input" placeholder="Search tasks...">
+            <label class="switch">
+                <input type="checkbox" id="theme-switch">
+                <span class="slider round"></span>
+            </label>
+        </div>
+
+        <!-- Add Task Section -->
+        <div class="input-section">
+            <input type="text" id="task-input" placeholder="Add a new task...">
+
+            <select id="task-category">
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Study">Study</option>
+                <option value="Shopping">Shopping</option>
+            </select>
+
+            <select id="task-priority">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+
+            <button id="add-btn">+</button>
+        </div>
+
+        <ul id="task-list"></ul>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+

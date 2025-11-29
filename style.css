@@ -1,0 +1,303 @@
+/* -------------------------------------------
+   VARIABLES & RESET
+------------------------------------------- */
+:root {
+    --glass-bg: rgba(255,255,255,0.22);
+    --glass-border: rgba(255,255,255,0.45);
+    --glass-hover: rgba(255,255,255,0.32);
+
+    --radius-lg: 20px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+
+    --shadow-lg: 0px 12px 35px rgba(0,0,0,0.20);
+    --shadow-md: 0px 6px 18px rgba(0,0,0,0.15);
+    --shadow-sm: 0px 3px 10px rgba(0,0,0,0.10);
+
+    --text-dark: #1b1b1b;
+    --text-light: #f5f5f5;
+
+    --danger-red: #ff4b4b;
+
+    --transition: 0.25s ease;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+
+/* -------------------------------------------
+   BODY & APP CONTAINER
+------------------------------------------- */
+body {
+    height: 100vh;
+    background: linear-gradient(120deg, #8ec5fc 0%, #e0c3fc 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+body.dark {
+    background: #1b1b1b;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 32px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 0.8s;
+}
+
+/* -------------------------------------------
+   TITLE + LIVE TIME
+------------------------------------------- */
+.title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.live-time {
+    text-align: center;
+    color: white;
+    font-size: 17px;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+/* -------------------------------------------
+   CONTROLS (SEARCH + THEME SWITCH)
+------------------------------------------- */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+#search-input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,0.25);
+    color: #1b1b1b;
+    font-size: 14px;
+    outline: none;
+    backdrop-filter: blur(12px);
+}
+
+#search-input::placeholder { color: rgba(0,0,0,0.6); }
+
+/* Theme Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.switch input { display:none; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top:0; left:0; right:0; bottom:0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 26px;
+}
+
+.slider:before {
+    position: absolute;
+    content:"";
+    height:22px;
+    width:22px;
+    left:2px;
+    bottom:2px;
+    background-color:white;
+    transition:.4s;
+    border-radius:50%;
+}
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+/* -------------------------------------------
+   INPUT SECTION
+------------------------------------------- */
+.input-section {
+    display: flex;
+    flex-wrap: wrap; /* Allow items to wrap on small screens */
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#task-input, #task-category, #task-priority {
+    flex: 1 1 120px; /* Grow & shrink, min 120px */
+    min-width: 100px;
+    box-sizing: border-box;
+}
+#task-input {
+    padding: 12px 16px;
+    font-size: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,0.25);
+    color: #1b1b1b;
+    outline: none;
+    backdrop-filter: blur(12px);
+}
+
+#task-input:focus, #task-category:focus, #task-priority:focus {
+    background: rgba(255,255,255,0.35);
+    transform: scale(1.02);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Add button */
+#add-btn {
+    width: 50px;
+    border:none;
+    border-radius: var(--radius-md);
+    font-size: 28px;
+    color:white;
+    background: rgba(255,255,255,0.28);
+    backdrop-filter: blur(12px);
+    cursor:pointer;
+    transition: var(--transition);
+}
+
+#add-btn:hover { background: rgba(255,255,255,0.45); transform: translateY(-3px); }
+
+/* -------------------------------------------
+   TASK LIST
+------------------------------------------- */
+#task-list { list-style:none; }
+
+.task {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:16px 18px;
+    margin-bottom:14px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.task:hover { transform: translateY(-3px); background: var(--glass-hover); box-shadow: var(--shadow-lg); }
+
+.task-text {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.task-text strong {
+    font-size: 16px;
+    color: #242424;
+    font-weight: 600;
+    cursor: pointer;
+    word-break: break-word; /* Ensure long text wraps inside the card */
+}
+
+.task .task-text {
+    flex: 1;
+    min-width: 0; /* Important for flexbox to allow text to shrink */
+}
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    overflow-wrap: break-word; /* Wrap long words */
+    word-wrap: break-word;
+    word-break: break-word;
+}
+.task .delete-btn {
+    flex-shrink: 0; /* Don’t shrink */
+}
+@media(max-width:500px){
+    .input-section { flex-direction: column; gap:8px; }
+    .controls { flex-direction: column; gap:8px; }
+    #task-input, #task-category, #task-priority { width: 100%; }
+    #add-btn { width: 100%; }
+}
+
+.time-tag { font-size:12px; color:#444; opacity:0.7; }
+
+/* Category label */
+.category-label {
+    font-size:12px;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:8px;
+    color:white;
+    display:inline-block;
+}
+
+.category-Work { background:#4a90e2; }
+.category-Personal { background:#7ed321; }
+.category-Study { background:#f5a623; }
+.category-Shopping { background:#d0021b; }
+
+/* Priority labels */
+.priority-High { background:#e74c3c; }
+.priority-Medium { background:#f39c12; }
+.priority-Low { background:#2ecc71; }
+
+/* Delete button */
+.delete-btn {
+    padding:8px 12px;
+    border:none;
+    border-radius: var(--radius-sm);
+    background: var(--danger-red);
+    color:white;
+    font-size:13px;
+    cursor:pointer;
+    transition: var(--transition);
+}
+
+.delete-btn:hover { transform: scale(1.08); background:#e63737; }
+
+/* Completed checkmark */
+.completed strong { text-decoration: line-through; opacity:0.6; }
+
+/* -------------------------------------------
+   DARK MODE
+------------------------------------------- */
+body.dark .app-container { background: rgba(30,30,30,0.25); border:1px solid rgba(255,255,255,0.15); }
+body.dark .task { background: rgba(40,40,40,0.25); border:1px solid rgba(255,255,255,0.15); }
+body.dark #task-input, body.dark #task-category, body.dark #task-priority, body.dark #search-input { background: rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.15); }
+
+/* -------------------------------------------
+   RESPONSIVENESS
+------------------------------------------- */
+@media(max-width:500px){
+    .input-section { flex-direction:column; gap:8px; }
+    .controls { flex-direction:column; gap:8px; }
+}
+
+
